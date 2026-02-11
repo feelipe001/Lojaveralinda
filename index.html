@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Veralinda Menezes | Universo Literário</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #faf7fb;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      color: #4b2c5e;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
+                  url("foto-veralinda.jpg") center/cover no-repeat;
+      animation: fadeIn 2s ease;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: auto;
+      opacity: 0.85;
+    }
+
+    .scroll-indicator {
+      margin-top: 60px;
+      animation: bounce 2s infinite;
+      font-size: 14px;
+      color: #7a4c93;
+    }
+
+    /* FRASE IMERSIVA */
+    .quote {
+      text-align: center;
+      font-style: italic;
+      font-size: 1.4rem;
+      max-width: 700px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 1s;
+    }
+
+    .quote.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* LIVROS */
+    .books {
+      background: #fff;
+    }
+
+    .books h2 {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+    }
+
+    .book {
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 1s;
+    }
+
+    .book.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .book img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      transition: transform 0.4s;
+    }
+
+    .book img:hover {
+      transform: scale(1.03);
+    }
+
+    .book p {
+      margin: 15px 0;
+      font-size: 0.95rem;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .buttons a {
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      transition: 0.3s;
+    }
+
+    .info {
+      border: 1px solid #7a4c93;
+      color: #7a4c93;
+    }
+
+    .info:hover {
+      background: #7a4c93;
+      color: #fff;
+    }
+
+    .buy {
+      background: #7a4c93;
+      color: #fff;
+    }
+
+    .buy:hover {
+      background: #5e3375;
+    }
+
+    /* AUTORA */
+    .author {
+      background: #f3eef7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .author img {
+      width: 160px;
+      border-radius: 50%;
+      margin-bottom: 25px;
+    }
+
+    .author p {
+      max-width: 600px;
+      font-size: 1rem;
+    }
+
+    /* FINAL */
+    .final {
+      text-align: center;
+      background: #4b2c5e;
+      color: #fff;
+    }
+
+    .final h2 {
+      color: #fff;
+      margin-bottom: 30px;
+    }
+
+    .final a {
+      text-decoration: none;
+      color: #4b2c5e;
+      background: #fff;
+      padding: 14px 30px;
+      border-radius: 40px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .final a:hover {
+      transform: scale(1.05);
+    }
+
+    /* ANIMAÇÕES */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <h1>Histórias que nascem do coração<br>e encontram o seu</h1>
+      <p>Cada livro é um convite para sentir, refletir e se reconhecer.</p>
+      <div class="scroll-indicator">Role para descobrir ↓</div>
+    </div>
+  </section>
+
+  <!-- FRASE -->
+  <section>
+    <div class="quote reveal">
+      “Escrever é a forma que encontrei de transformar sentimentos em palavras.”
+    </div>
+  </section>
+
+  <!-- LIVROS -->
+  <section class="books">
+    <h2>Obras que carregam emoção em cada página</h2>
+
+    <div class="book-grid">
+      <div class="book reveal">
+        <img src="capa1.jpg" alt="Livro 1">
+        <p>Uma história sobre amor, cura e recomeços.</p>
+        <div class="buttons">
+          <a href="#" class="info">Informações</a>
+          <a href="#" class="buy">Comprar</a>
+        </div>
+      </div>
+
+      <div class="book reveal">
+        <img src="capa2.jpg" alt="Livro 2">
+        <p>Sentimentos profundos contados com delicadeza.</p>
+        <div class="buttons">
+          <a href="#" class="info">Informações</a>
+          <a href="#" class="buy">Comprar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTORA -->
+  <section class="author">
+    <img src="foto-veralinda.jpg" alt="Veralinda Menezes">
+    <p>
+      Veralinda Menezes escreve para mulheres que sentem demais, pensam demais
+      e seguem firmes. Suas histórias não prometem respostas, mas oferecem acolhimento.
+    </p>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final">
+    <h2>Escolha a história que mais conversa com você hoje</h2>
+    <a href="#top">Ver todos os livros</a>
+  </section>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+
+    window.addEventListener('scroll', () => {
+      reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+          el.classList.add('visible');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
